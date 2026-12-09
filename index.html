@@ -1,2 +1,34 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore three interactive portfolio concepts for Nagaraju Kshathriya, Enterprise Integration Architect — AI and builder of Papertunnel."><title>Nagaraju — Interactive Portfolio Concepts</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23e85c40'/%3E%3Ctext x='8' y='28' font-size='25' fill='white'%3EN%3C/text%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body><div class="intro-loader" id="intro-loader" hidden role="dialog" aria-modal="true" aria-label="Opening portfolio"><div class="intro-top"><span>NAGARAJU <b> / </b> KSHATHRIYA</span><button id="intro-skip" type="button">Enter portfolio ↗</button></div><div class="intro-composition"><div class="intro-message"><span class="intro-eyebrow">ARCHITECT. BUILDER. CONNECTOR.</span><p>Everything starts<br>with a <em>connection.</em></p><span class="intro-subtitle">Systems, ideas, and what comes next.</span></div><div class="intro-network" aria-hidden="true"><svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMid meet"><g class="intro-grid"><circle cx="300" cy="220" r="110"/><circle cx="300" cy="220" r="185"/><path d="M300 15V425M65 220H535"/></g><g class="intro-connections"><path pathLength="1" d="M90 100H165Q195 100 195 130V190Q195 220 230 220H300"/><path pathLength="1" d="M500 100H435Q405 100 405 130V190Q405 220 370 220H300"/><path pathLength="1" d="M90 340H165Q195 340 195 310V250Q195 220 230 220H300"/><path pathLength="1" d="M500 340H435Q405 340 405 310V250Q405 220 370 220H300"/></g></svg><div class="intro-satellite" data-intro-node="0" style="--x:15%;--y:23%"><span>⌘</span><small>INTEGRATION</small></div><div class="intro-satellite" data-intro-node="1" style="--x:83.3%;--y:23%"><span>✳</span><small>INTELLIGENCE</small></div><div class="intro-satellite" data-intro-node="2" style="--x:15%;--y:77%"><span>▤</span><small>PLATFORMS</small></div><div class="intro-satellite" data-intro-node="3" style="--x:83.3%;--y:77%"><span>↗</span><small>PRODUCTS</small></div><div class="intro-monogram"><span>N<span>.</span></span><small>CONNECTING THE DOTS</small></div></div></div><div class="intro-footer"><span>ENTERPRISE INTEGRATION ARCHITECT — AI</span><span class="intro-status" role="status">Making connections<span class="intro-ellipsis" aria-hidden="true">...</span></span></div></div><a class="skip" href="#main">Skip to content</a><nav class="concept-nav" aria-label="Portfolio prototype"><a class="concept-brand" href="#atlas">N<span> / CONCEPTS</span></a><div><a href="#atlas" data-concept="atlas">01 <span>System Atlas</span></a><a href="#lab" data-concept="lab">02 <span>AI Playground</span></a><a href="#studio" data-concept="studio">03 <span>Builder’s Desk</span></a></div><span class="review-label">INTERACTIVE PROTOTYPES</span></nav><div id="app"></div><script src="loader.js"></script><script src="app.js"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f1eb" />
+    <meta name="description" content="Notes, projects, and a little about Nagaraju Kshathriya." />
+    <title>Nagaraju Kshathriya — About</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="site-shell">
+      <aside class="site-sidebar">
+        <a class="wordmark" href="/" aria-label="Nagaraju Kshathriya home">Nagaraju Kshathriya<span>.</span></a>
+        <p class="sidebar-note">Integration architect<br />and builder.</p>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a href="/" data-route="about"><span class="nav-mark"></span>About</a>
+          <a href="/projects" data-route="projects"><span class="nav-mark"></span>Projects</a>
+          <a href="/skills" data-route="skills"><span class="nav-mark"></span>Skills</a>
+          <a href="/thoughts" data-route="thoughts"><span class="nav-mark"></span>Thoughts</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true"><span class="sound-icon" aria-hidden="true">♫</span><span class="sound-state">Sound on</span></button>
+          <a class="contact-link" href="mailto:hello@nagaraju.co">Say hello</a>
+          <p class="copyright">© <span id="year"></span> Nagaraju Kshathriya</p>
+        </div>
+      </aside>
+      <main id="content" class="content-stage" tabindex="-1" aria-live="polite"></main>
+    </div>
+    <script src="app.js" defer></script>
+  </body>
+</html>

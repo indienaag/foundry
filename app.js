@@ -1,37 +1,241 @@
-const app = document.getElementById('app');
-let cleanup = () => {};
-const header = (section) => `<header class="site-header"><a class="wordmark" href="#${section}">nagaraju<span aria-hidden="true">.</span><b> / </b>kshathriya</a><div class="header-right"><span class="mono"><span class="dot"></span>ARCHITECT · BUILDER</span><a class="contact-link" href="mailto:hello@nagaraju.co">Let’s connect <span aria-hidden="true">↗</span></a></div></header>`;
-const footer = () => `<footer class="site-footer"><span class="mono">© ${new Date().getFullYear()} NAGARAJU KSHATHRIYA</span><span class="mono">ENTERPRISE INTEGRATION ARCHITECT — AI</span><a href="https://papertunnel.com" target="_blank" rel="noopener noreferrer">Building Papertunnel ↗</a></footer>`;
-const nodes = {
- integration:{num:'01',title:'Connecting the enterprise.',copy:'APIs, events, and data are the connective tissue of a business. My focus is making those connections understandable, reliable, and useful.',tags:['APIs','Event-driven systems','Data flows'],label:'Enterprise systems',sub:'APIs / EVENTS / DATA',icon:'⌘'},
- ai:{num:'02',title:'AI, where it is useful.',copy:'My AI focus is where models meet real systems: orchestration, evaluation, and decision support. Explore an illustrative workflow in the AI Playground.',tags:['AI enablement','Agents','Evaluation'],label:'AI enablement',sub:'ORCHESTRATE / EVALUATE',icon:'✳'},
- platform:{num:'03',title:'Built to keep running.',copy:'Platform engineering brings cloud, reliability, and delivery together. I care about the system beyond the happy path: how it operates, recovers, and evolves.',tags:['Cloud','Reliability','DevOps'],label:'Platform engineering',sub:'CLOUD / RELIABILITY',icon:'▤'},
- paper:{num:'04',title:'From architecture to product.',copy:'I’m building Papertunnel: a SaaS for sending completed PDFs by online fax or physical mail, with delivery tracking. It makes the connection between digital workflows and real-world delivery tangible.',tags:['SaaS builder','Document delivery','Tracking'],label:'Papertunnel',sub:'MY CURRENT SAAS',icon:'↗'},
- me:{num:'00',title:'Hi, I’m Nagaraju.',copy:'Enterprise Integration Architect — AI. I work across systems integration, platform engineering, and AI enablement. I’m also building Papertunnel, bringing a product builder’s perspective to architecture.',tags:['Integration','Platforms','AI'],label:'Nagaraju',sub:'ARCHITECT / BUILDER',icon:'N.'}
-};
-function atlas(){
- document.body.className='atlas';
- app.innerHTML=`<div class="shell">${header('atlas')}<main id="main"><section class="hero"><div><div class="eyebrow"><span class="dot"></span>ENTERPRISE INTEGRATION ARCHITECT — AI</div><h1>I connect systems.<br><em>And build what’s next.</em></h1></div><div><p class="hero-copy">I’m Nagaraju. I turn connections between systems, data, and AI into useful products.<br>Currently building <a class="inline-link" href="https://papertunnel.com" target="_blank" rel="noopener noreferrer">Papertunnel ↗</a>.</p><div class="hero-meta mono">INTEGRATION <i></i> PLATFORMS <i></i> AI</div></div></section><div class="workspace-title"><span class="eyebrow">EXPLORE MY SYSTEM</span><span class="mono">Select a node. Follow the connections. ↙</span></div><section class="atlas-workspace" aria-label="Interactive architecture map"><div class="map"><span class="map-label mono">PERSONAL SYSTEM / v.01</span><svg viewBox="0 0 800 400" preserveAspectRatio="none" aria-hidden="true"><path class="wiring" d="M176 108 H285 Q310 108 310 135 V180 Q310 200 335 200 H400 M400 200 H465 Q490 200 490 175 V130 Q490 108 515 108 H624 M176 292 H285 Q310 292 310 265 V225 Q310 200 335 200 M400 200 H465 Q490 200 490 225 V270 Q490 292 515 292 H624"/></svg>${[['integration',22,27],['ai',78,27],['me',50,50],['platform',22,73],['paper',78,73]].map(([id,x,y])=>`<button class="map-node ${id==='me'?'center selected':''}" style="left:${x}%;top:${y}%" data-node="${id}" aria-pressed="${id==='me'}"><span class="node-icon" aria-hidden="true">${nodes[id].icon}</span><strong>${nodes[id].label}</strong><small>${nodes[id].sub}</small></button>`).join('')}<span class="map-hint mono">EVERY CONNECTION TELLS A STORY.</span></div><aside class="inspector" aria-live="polite"></aside></section><div class="bottom-strip"><p><strong>Architecture is only the beginning.</strong><br>Papertunnel is where systems thinking becomes a product people can use.</p><a class="mini-link" href="#lab">Try the AI Playground <span aria-hidden="true">↗</span></a></div></main>${footer()}</div>`;
- let timer;
- function inspect(id){clearTimeout(timer);document.querySelector('.map').classList.remove('running');const n=nodes[id];document.querySelectorAll('[data-node]').forEach(b=>{b.classList.toggle('selected',b.dataset.node===id);b.setAttribute('aria-pressed',String(b.dataset.node===id))});document.querySelector('.inspector').innerHTML=`<div class="inspector-index"><span>NODE / ${n.num}</span><span aria-hidden="true">↗</span></div><h2>${n.title}</h2><p>${n.copy}</p><div class="tag-row">${n.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div><div class="event-status" role="status">${id==='me'?'Select a node to explore my focus.':'A connection to the bigger picture.'}</div>${id==='paper'?'<a class="action" href="https://papertunnel.com" target="_blank" rel="noopener noreferrer">Explore Papertunnel <span>↗</span></a>':id==='ai'?'<a class="action" href="#lab">Try an illustrative workflow <span>↗</span></a>':'<button class="action" id="trace">Trace the connections <span>→</span></button>'}`;
- document.getElementById('trace')?.addEventListener('click',()=>{const map=document.querySelector('.map');const status=document.querySelector('.event-status');map.classList.add('running');status.textContent='Following the connections…';timer=setTimeout(()=>{status.textContent='Systems → platforms → AI → useful products.';map.classList.remove('running')},2200)})}
- document.querySelectorAll('[data-node]').forEach(b=>b.addEventListener('click',()=>inspect(b.dataset.node)));inspect('me');cleanup=()=>clearTimeout(timer);
+const posts = [
+  {
+    slug: 'intelligence-and-the-systems-around-it',
+    title: 'Intelligence and the systems around it',
+    date: 'December 2026',
+    readingTime: '5 min read',
+    summary: 'A useful system is shaped by more than the model at its centre. Context, boundaries, and the people around it matter just as much.',
+    paragraphs: [
+      ['p', 'When we talk about intelligent software, it is easy to focus on the most visible part: the model. But a model rarely works alone. It receives information from somewhere, makes a suggestion, and hands that suggestion to another part of a system—or to a person.'],
+      ['h2', 'The edges do the important work'],
+      ['p', 'The surrounding system decides what information is relevant, what the model is allowed to do, and what happens when the answer is incomplete. Those choices are less dramatic than a fluent response, but they often determine whether the whole thing is useful.'],
+      ['p', 'A support assistant needs reliable account context. An invoice workflow needs a clear approval boundary. A recommendation needs a way to be checked and corrected. In each case, the connections around the model carry much of the responsibility.'],
+      ['h2', 'Good connections create good boundaries'],
+      ['p', 'Integration is sometimes described as moving data from one system to another. In practice, it is also the work of agreeing on meaning: which record is authoritative, when a change is final, and who is responsible if two systems disagree.'],
+      ['p', 'That work becomes even more important when software can take action. A clear boundary gives a person room to review a decision, gives the system a safe way to retry, and makes it possible to understand what happened later.'],
+      ['blockquote', 'The useful question is not only “What can this model do?” It is also “What should the surrounding system let it do?”'],
+      ['h2', 'Build the whole path'],
+      ['p', 'I find it helpful to draw the full path before choosing a tool: where the information begins, how it is checked, which decisions need a person, and what a good recovery looks like. The answer is usually a combination of software, clear contracts, and thoughtful operational design.'],
+      ['p', 'That is where intelligence starts to feel practical—not as a feature in isolation, but as one capable part of a system people can trust.']
+    ]
+  },
+  {
+    slug: 'designing-for-the-retry',
+    title: 'Designing for the retry',
+    date: 'November 2026',
+    readingTime: '4 min read',
+    summary: 'A retry is a design decision. It deserves the same care as the first attempt.',
+    paragraphs: [
+      ['p', 'Distributed systems fail in ordinary ways: a timeout, a temporary outage, a response that arrives too late. The interesting question is what the system does next.'],
+      ['h2', 'A retry can repeat the wrong thing'],
+      ['p', 'If a request times out after the other system has already accepted it, sending it again may create a duplicate. Before adding retries, decide how the operation can be recognized, safely repeated, or reconciled.'],
+      ['p', 'That might mean an idempotency key, a durable message, or a small process for checking the destination before trying again. The right choice depends on the business operation—not just the connector settings.'],
+      ['h2', 'Make recovery visible'],
+      ['p', 'A useful recovery path records what was attempted, what is still pending, and what a person can do when automation cannot reach a safe conclusion. Then a retry becomes a controlled next step instead of a hopeful loop.']
+    ]
+  },
+  {
+    slug: 'a-contract-is-a-conversation',
+    title: 'A contract is a conversation',
+    date: 'October 2026',
+    readingTime: '3 min read',
+    summary: 'API contracts help teams agree on how a system behaves when the easy assumptions run out.',
+    paragraphs: [
+      ['p', 'An API contract is often treated as a document to finish before implementation. I think of it as a conversation that makes hidden assumptions visible.'],
+      ['h2', 'Start with the awkward cases'],
+      ['p', 'What does an empty result mean? Can a field be absent, or can it be explicitly null? What happens when an update arrives twice? These questions reveal the expectations that a happy-path example leaves out.'],
+      ['p', 'When the teams who produce and consume an API can answer them together, the contract becomes a shared description of behavior. It gives implementation a clearer shape and gives change somewhere to begin.']
+    ]
+  }
+];
+
+const projects = [
+  {
+    name: 'Papertunnel',
+    type: 'Product · In progress',
+    summary: 'A document delivery product for sending completed PDFs by online fax or physical mail, with delivery tracking.',
+    link: 'https://papertunnel.com',
+    linkLabel: 'Visit Papertunnel'
+  }
+];
+
+const skillGroups = [
+  { title: 'Programming', icon: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>', items: ['Python', 'Go'] },
+  { title: 'Cloud', icon: '<path d="M7.5 18.5h9.9a4.1 4.1 0 0 0 .5-8.2A6.2 6.2 0 0 0 6 9.5a4.5 4.5 0 0 0 1.5 9Z"/>', items: ['AWS', 'Azure'] },
+  { title: 'Integration', icon: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.9 7.5-3.8M8.2 13.1l7.5 3.8"/>', items: ['MuleSoft', 'Workato', 'Azure Integrations'] },
+  { title: 'Containers', icon: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.7 7.5 4.4 7.5-4.4M12 12.2V21"/>', items: ['Docker', 'Kubernetes (K8s)'] },
+  { title: 'Infrastructure as Code', icon: '<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="17" r="2"/>', items: ['Terraform', 'Ansible', 'Helm'] }
+];
+
+const app = document.querySelector('#content');
+const cleanPath = () => decodeURI(location.pathname).replace(/\/+$/, '') || '/';
+const esc = value => String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+
+function setActiveNav(route) {
+  document.querySelectorAll('.primary-nav a').forEach(link => {
+    const active = link.dataset.route === route;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
 }
-function lab(){
- document.body.className='lab';
- app.innerHTML=`<div class="shell">${header('lab')}<main id="main"><section class="hero"><div><div class="eyebrow"><span class="dot"></span>NAGARAJU KSHATHRIYA / AI & INTEGRATION</div><h1>Good architecture<br>makes AI <em>work.</em></h1><p class="lab-identity">Enterprise Integration Architect — AI. Product builder.</p></div><div><p class="hero-copy">A model is one part of the system.<br>Explore what happens around it: context, decisions, human review, and recovery.</p><div class="hero-meta mono">CHANGE AN INPUT. SEE THE SYSTEM RESPOND. ↙</div></div></section><div class="workspace-title"><span class="eyebrow">THE INTEGRATION PLAYGROUND</span><span class="mono">Illustrative simulation / runs in your browser</span></div><section class="lab-board" aria-label="AI workflow simulation"><div class="lab-controls"><span class="eyebrow">EXPERIMENT / 001</span><h2>Make a connection.</h2><div><label for="scenario">01 / CHOOSE AN INPUT</label><select id="scenario"><option value="support">Support request</option><option value="invoice">Invoice document</option><option value="anomaly">System anomaly</option></select></div><div><label for="failure">02 / TEST RESILIENCE</label><label class="switch-label"><input type="checkbox" id="failure"> Simulate unavailable API</label></div><button class="action" id="run">Run workflow <span>↗</span></button><p class="muted">SAMPLE DATA · NO LIVE AI CALLS<br>This explores my AI focus; it is not a Papertunnel feature.</p></div><div class="pipeline"><div class="pipeline-top mono"><span>INPUT → INTELLIGENCE → ACTION</span><span id="run-state" role="status">● READY</span></div><div class="pipeline-nodes"><div class="pipe-node" data-stage="0"><span class="node-icon" aria-hidden="true">↳</span><strong>Receive</strong><small>VALIDATE INPUT</small></div><span class="pipe-connector" aria-hidden="true"></span><div class="pipe-node" data-stage="1"><span class="node-icon" aria-hidden="true">✳</span><strong>Understand</strong><small>AI + CONTEXT</small></div><span class="pipe-connector" aria-hidden="true"></span><div class="pipe-node" data-stage="2"><span class="node-icon" aria-hidden="true">⤴</span><strong>Orchestrate</strong><small>ROUTE + REVIEW</small></div><span class="pipe-connector" aria-hidden="true"></span><div class="pipe-node" data-stage="3"><span class="node-icon" aria-hidden="true">✓</span><strong>Act</strong><small>CALL SYSTEM</small></div></div><div class="terminal" role="log" aria-live="polite">&gt; Waiting for an input.<br>&gt; Pick a scenario and run the workflow.</div><div class="pipe-label mono">Architecture becomes interesting when you can test its behavior.</div></div></section><div class="bottom-strip"><p><strong>From experiments to something tangible.</strong><br>I’m building Papertunnel, a SaaS for online fax and physical mail with delivery tracking.</p><a class="mini-link" href="https://papertunnel.com" target="_blank" rel="noopener noreferrer">Explore Papertunnel <span>↗</span></a></div></main>${footer()}</div>`;
- let generation=0;let timers=[];const scenarios={support:['Support request received and validated.','Sample classification: account access.','Route: support queue; human review required.','Sample ticket created. Owner: support team.'],invoice:['Sample invoice received and validated.','Sample extraction: vendor, total, due date.','Route: finance review; approval required.','Sample draft prepared for finance review.'],anomaly:['Sample monitoring event validated.','Sample classification: unusual API error rate.','Route: operations queue; operator review.','Sample incident prepared for triage.']};
- const log=document.querySelector('.terminal');const run=document.getElementById('run');const scenario=document.getElementById('scenario');const failure=document.getElementById('failure');
- function later(fn,ms){timers.push(setTimeout(fn,ms))}function reset(){generation++;timers.forEach(clearTimeout);timers=[];document.querySelectorAll('.pipe-node').forEach(n=>n.classList.remove('on','failed'));run.disabled=false;run.innerHTML='Run workflow <span>↗</span>';document.getElementById('run-state').textContent='● READY';log.textContent='> Configuration changed. Ready to run.'}
- scenario.addEventListener('change',reset);failure.addEventListener('change',reset);run.addEventListener('click',()=>{reset();const current=generation;const rows=scenarios[scenario.value];const fail=failure.checked;run.disabled=true;run.textContent='Running…';log.textContent='';document.getElementById('run-state').textContent='● RUNNING';const append=t=>{log.textContent+=(log.textContent?'\n':'')+'> '+t};for(let i=0;i<4;i++)later(()=>{if(current!==generation)return;document.querySelector(`[data-stage="${i}"]`).classList.add('on');if(i===3&&fail){const n=document.querySelector('[data-stage="3"]');n.classList.remove('on');n.classList.add('failed');append('API unavailable. Retry queued; no action duplicated.');document.getElementById('run-state').textContent='● RETRYING';later(()=>{if(current!==generation)return;n.classList.remove('failed');n.classList.add('on');append('Retry succeeded. '+rows[3]);done()},1300)}else{append(rows[i]);if(i===3)done()}},250+i*800);function done(){document.getElementById('run-state').textContent='● COMPLETE';run.disabled=false;run.innerHTML='Run again <span>↻</span>'}});cleanup=()=>{generation++;timers.forEach(clearTimeout)};
+
+function aboutPage() {
+  document.title = 'Nagaraju Kshathriya — About';
+  return `<section class="intro page-enter">
+    <p class="eyebrow">ABOUT</p>
+    <h1>Making systems<br>work <em>together.</em></h1>
+    <div class="intro-copy"><p>I’m Nagaraju, an integration architect and product builder based in Bengaluru. I work on the connections between business systems—making them clear, dependable, and useful to the people who rely on them.</p><p>Outside client work, I’m building <a class="text-link" href="https://papertunnel.com" target="_blank" rel="noreferrer">Papertunnel</a> and learning by making small things with software, infrastructure, and ideas.</p></div>
+  </section>`;
 }
-function studio(){
- document.body.className='studio';
- app.innerHTML=`<div class="shell">${header('studio')}<main id="main"><section class="hero"><div><div class="eyebrow"><span class="dot"></span>THE PERSONAL WORKSPACE OF NAGARAJU KSHATHRIYA</div><h1>A systems mind.<br><em>A builder’s instinct.</em></h1></div><div><p class="hero-copy">Enterprise Integration Architect — AI.<br>I connect systems, explore AI, and build products.<br>Take a look around my desk.</p><div class="hero-meta mono">A LITTLE ABOUT ME, THROUGH THE THINGS I BUILD.</div></div></section><section class="desk" aria-label="Interactive builder’s desk"><span class="desk-note">DESK / 03 · CLICK AN OBJECT TO EXPLORE</span><button class="object notebook" data-open="about" aria-label="Open my field notes: about and experience"><small>FIELD NOTES / 01</small><strong>Systems.<br>People.<br>Possibilities.</strong><small>MY APPROACH ↗</small><span class="scribble">Connect the dots.</span></button><button class="object computer" data-open="paper" aria-label="Explore Papertunnel and simulate a document journey"><span class="screen"><small>CURRENTLY BUILDING</small><strong>Papertunnel<span style="color:#bded94">.</span></strong><span class="screen-flow" aria-hidden="true"><i>▤</i><span>→</span><i>↗</i><span>→</span><i>✓</i></span></span><span class="computer-label">ONE IDEA. A REAL PRODUCT. ↗</span></button><button class="object disc" data-open="ai" aria-label="Open AI and integration focus"><small>ALWAYS EXPLORING</small><strong>AI<br>+ systems</strong></button><button class="object sticker" data-open="contact">Let’s build something ↗</button><div class="desk-instruction" aria-hidden="true">There’s a story in here. <span>↖</span></div><span class="desk-caption">CURIOUS MINDS WELCOME.</span></section><div class="bottom-strip"><p><strong>Connecting the dots is what I do.</strong><br>Enterprise integration · platform engineering · AI enablement.</p><a class="mini-link" href="#atlas">See my system map <span>↗</span></a></div></main>${footer()}</div><dialog aria-labelledby="dialog-title"><div class="dialog-top"><span id="dialog-label">FIELD NOTES</span><button class="close-dialog" aria-label="Close window">×</button></div><div class="dialog-body"></div></dialog>`;
- const dialog=document.querySelector('dialog');const content=document.querySelector('.dialog-body');let timers=[];
- const pages={about:{label:'FIELD NOTES / ABOUT ME',html:`<div class="eyebrow">NAGARAJU KSHATHRIYA</div><h2>Making connections.<br>Building possibilities.</h2><p>I’m an Enterprise Integration Architect focused on AI. My work spans systems integration, platform engineering, and product building.</p><ul class="skill-list"><li>Systems integration <span>APIs · EVENTS · DATA</span></li><li>Platform engineering <span>CLOUD · RELIABILITY · DEVOPS</span></li><li>AI enablement <span>AGENTS · EVALUATION · DECISION SUPPORT</span></li></ul><p>Today, I’m bringing that systems perspective into Papertunnel, my current SaaS.</p><button class="action" data-next="paper">Explore what I’m building <span>↗</span></button>`},paper:{label:'CURRENT BUILD / Papertunnel',html:`<div class="eyebrow">INDEPENDENTLY BUILT SAAS</div><h2>Digital documents.<br>Real-world delivery.</h2><p>Papertunnel lets people send completed PDFs by online fax or physical mail and follow their delivery status.</p><p>Explore a simplified document journey below. This is a local simulation—nothing is uploaded, charged, or sent.</p><div class="demo-flow"><span>Upload</span><span>Checkout</span><span>Send</span><span>Track</span></div><div class="dialog-status" role="status">Ready to follow a sample document.</div><button class="action" id="document-run">Follow a document <span>→</span></button><a class="mini-link" style="margin-top:23px" href="https://papertunnel.com" target="_blank" rel="noopener noreferrer">Visit papertunnel.com <span>↗</span></a>`},ai:{label:'EXPLORATIONS / AI + SYSTEMS',html:`<div class="eyebrow">MY FOCUS</div><h2>Intelligence needs<br>good connections.</h2><p>I’m interested in the practical intersection of AI and enterprise systems: bringing context into workflows, orchestrating actions, and evaluating the result.</p><ul class="skill-list"><li>Connect <span>SYSTEMS + DATA + CONTEXT</span></li><li>Orchestrate <span>MODELS + TOOLS + HUMAN REVIEW</span></li><li>Evaluate <span>BEHAVIOR + RELIABILITY</span></li></ul><a class="action" href="#lab">Open the AI Playground <span>↗</span></a>`},contact:{label:'START A CONVERSATION',html:`<div class="eyebrow">HELLO, FUTURE COLLABORATOR.</div><h2>What could we<br>connect next?</h2><p>Enterprise integration, AI enablement, or an idea that needs a builder’s perspective—let’s talk.</p><a class="action" href="mailto:hello@nagaraju.co">hello@nagaraju.co <span>↗</span></a>`}};
- function clearTimers(){timers.forEach(clearTimeout);timers=[]}function open(id){clearTimers();const p=pages[id];document.getElementById('dialog-label').textContent=p.label;content.innerHTML=p.html;if(!dialog.open)dialog.showModal();content.querySelector('[data-next]')?.addEventListener('click',e=>open(e.currentTarget.dataset.next));content.querySelector('#document-run')?.addEventListener('click',()=>{const b=document.getElementById('document-run');b.disabled=true;b.textContent='Following document…';const steps=content.querySelectorAll('.demo-flow span');const texts=['Sample PDF selected.','Sample checkout confirmed.','Sample delivery queued for fax or physical mail.','Sample tracking view ready. Delivery outcome would update here.'];steps.forEach((s,i)=>{s.classList.remove('done','current');timers.push(setTimeout(()=>{steps.forEach((e,j)=>{e.classList.toggle('done',j<i);e.classList.toggle('current',j===i)});content.querySelector('.dialog-status').textContent=texts[i];if(i===3){b.disabled=false;b.innerHTML='Replay document journey <span>↻</span>'}},200+i*800))})})}
- document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.open)));document.querySelector('.close-dialog').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',clearTimers);dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});cleanup=clearTimers;
+
+function projectsPage() {
+  document.title = 'Projects — Nagaraju Kshathriya';
+  return `<section class="page-heading"><p class="eyebrow">PROJECTS</p><h1>Things I’m<br><em>working on.</em></h1><p class="heading-note">A product I’m building with care.</p></section>
+  <section class="project-list">${projects.map(item => `<article class="project-row"><div class="project-body"><p class="eyebrow">${esc(item.type)}</p><h2>${esc(item.name)}</h2><p>${esc(item.summary)}</p>${item.link ? `<a class="text-link" href="${esc(item.link)}" target="_blank" rel="noreferrer">${esc(item.linkLabel)}</a>` : ''}</div></article>`).join('')}</section>`;
 }
-function render(){cleanup();const key=location.hash.slice(1);const current=['atlas','lab','studio'].includes(key)?key:'atlas';document.querySelectorAll('[data-concept]').forEach(a=>{a.classList.toggle('active',a.dataset.concept===current);if(a.dataset.concept===current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title=`${{atlas:'System Atlas',lab:'AI Playground',studio:'Builder’s Desk'}[current]} — Nagaraju`;({atlas,lab,studio}[current])();window.scrollTo(0,0)}
-window.addEventListener('hashchange',render);render();
+
+function skillsPage() {
+  document.title = 'Skills — Nagaraju Kshathriya';
+  return `<section class="page-heading"><p class="eyebrow">SKILLS</p><h1>Tools for<br><em>building systems.</em></h1><p class="heading-note">A practical toolkit across code, cloud, integration, containers, and infrastructure.</p></section>
+  <section class="skills-grid" aria-label="Technical skills">${skillGroups.map(group => `<article class="skill-card"><div class="skill-card-heading"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${group.icon}</svg><h2>${esc(group.title)}</h2></div><ul>${group.items.map(item => `<li>${esc(item)}</li>`).join('')}</ul></article>`).join('')}</section>`;
+}
+
+function thoughtsPage() {
+  document.title = 'Thoughts — Nagaraju Kshathriya';
+  return `<section class="page-heading"><p class="eyebrow">THOUGHTS</p><h1>Notes from the<br><em>work in progress.</em></h1><p class="heading-note">Writing about systems, software, and the ideas that stay with me.</p></section>
+  <section class="thoughts-index">${posts.map(post => `<a class="thought-row" href="/thoughts/${esc(post.slug)}"><span class="thought-meta">${esc(post.date)} <i>·</i> ${esc(post.readingTime)}</span><span class="thought-title">${esc(post.title)}</span><span class="thought-summary">${esc(post.summary)}</span></a>`).join('')}</section>`;
+}
+
+function articlePage(post) {
+  document.title = `${post.title} — Nagaraju Kshathriya`;
+  const body = post.paragraphs.map(([type, text]) => type === 'blockquote' ? `<blockquote>${esc(text)}</blockquote>` : `<${type}>${esc(text)}</${type}>`).join('');
+  return `<article class="article"><a class="back-link" href="/thoughts">All thoughts</a><header class="article-header"><p class="eyebrow">${esc(post.date)} <span>·</span> ${esc(post.readingTime)}</p><h1>${esc(post.title)}</h1><p class="article-deck">${esc(post.summary)}</p></header><div class="article-content">${body}</div><footer class="article-end"><span>—</span><a href="/thoughts">More thoughts</a></footer></article>`;
+}
+
+function notFound() {
+  document.title = 'Page not found — Nagaraju Kshathriya';
+  return `<section class="page-heading"><p class="eyebrow">404</p><h1>Nothing to<br><em>see here.</em></h1><a class="text-link" href="/">Back to About</a></section>`;
+}
+
+function pageFor(path) {
+  if (path === '/') return aboutPage();
+  if (path === '/projects') return projectsPage();
+  if (path === '/skills') return skillsPage();
+  if (path === '/thoughts') return thoughtsPage();
+  if (path.startsWith('/thoughts/')) {
+    const post = posts.find(item => item.slug === path.slice('/thoughts/'.length));
+    return post ? articlePage(post) : notFound();
+  }
+  return notFound();
+}
+
+function createSheet(path, opening = false, direction = 'forward') {
+  const sheet = document.createElement('div');
+  sheet.className = `page-sheet turn-${direction}${opening ? ' page-sheet-opening' : ''}`;
+  sheet.innerHTML = pageFor(path);
+  app.replaceChildren(sheet);
+  const section = path === '/' ? 'about' : path === '/projects' ? 'projects' : path === '/skills' ? 'skills' : path.startsWith('/thoughts') ? 'thoughts' : '';
+  setActiveNav(section);
+  currentPath = path;
+  window.scrollTo(0, 0);
+  return sheet;
+}
+
+let navigationId = 0;
+let currentPath = null;
+function routePosition(path) {
+  if (path === '/') return 0;
+  if (path === '/projects') return 1;
+  if (path === '/skills') return 2;
+  if (path === '/thoughts') return 3;
+  return path.startsWith('/thoughts/') ? 4 : 0;
+}
+
+function render(path = cleanPath(), animate = false) {
+  const id = ++navigationId;
+  const oldSheet = app.querySelector('.page-sheet');
+  if (!oldSheet || !animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    createSheet(path);
+    return;
+  }
+
+  const direction = routePosition(path) < routePosition(currentPath) ? 'backward' : 'forward';
+  playPaperSound('close');
+  oldSheet.classList.remove('page-sheet-opening', 'turn-forward', 'turn-backward');
+  oldSheet.classList.add(`turn-${direction}`, 'page-sheet-closing');
+  let finished = false;
+  let fallback;
+  const finishClosing = event => {
+    if (finished || (event && (event.target !== oldSheet || !event.animationName.startsWith('page-close-')))) return;
+    finished = true;
+    clearTimeout(fallback);
+    oldSheet.removeEventListener('animationend', finishClosing);
+    oldSheet.remove();
+    if (id !== navigationId) return;
+    createSheet(path, true, direction);
+    playPaperSound('open');
+  };
+  oldSheet.addEventListener('animationend', finishClosing);
+  fallback = setTimeout(() => finishClosing(), 430);
+}
+
+let audioContext;
+let soundEnabled = localStorage.getItem('pageSound') !== 'off';
+const soundToggle = document.querySelector('#sound-toggle');
+
+function updateSoundControl() {
+  soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+  soundToggle.querySelector('.sound-state').textContent = soundEnabled ? 'Sound on' : 'Sound off';
+  soundToggle.querySelector('.sound-icon').textContent = soundEnabled ? '♫' : '♪';
+}
+
+function playPaperSound(action) {
+  if (!soundEnabled) return;
+  try {
+    const AudioEngine = window.AudioContext || window.webkitAudioContext;
+    if (!AudioEngine) return;
+    audioContext ||= new AudioEngine();
+    if (audioContext.state === 'suspended') audioContext.resume();
+    const duration = action === 'close' ? .17 : .22;
+    const length = Math.floor(audioContext.sampleRate * duration);
+    const buffer = audioContext.createBuffer(1, length, audioContext.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / length);
+    const source = audioContext.createBufferSource();
+    const filter = audioContext.createBiquadFilter();
+    const gain = audioContext.createGain();
+    source.buffer = buffer;
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(action === 'close' ? 1950 : 720, audioContext.currentTime);
+    filter.frequency.exponentialRampToValueAtTime(action === 'close' ? 620 : 2600, audioContext.currentTime + duration * .78);
+    filter.Q.value = .8;
+    gain.gain.setValueAtTime(.0001, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(action === 'close' ? .055 : .065, audioContext.currentTime + .025);
+    gain.gain.exponentialRampToValueAtTime(.0001, audioContext.currentTime + duration);
+    source.connect(filter).connect(gain).connect(audioContext.destination);
+    source.start();
+    source.stop(audioContext.currentTime + duration);
+  } catch {}
+}
+
+soundToggle.addEventListener('click', () => {
+  soundEnabled = !soundEnabled;
+  localStorage.setItem('pageSound', soundEnabled ? 'on' : 'off');
+  updateSoundControl();
+  if (soundEnabled) playPaperSound('open');
+});
+updateSoundControl();
+
+document.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link || link.target || link.origin !== location.origin || !link.pathname.startsWith('/')) return;
+  if (!['/', '/projects', '/skills', '/thoughts'].includes(link.pathname) && !link.pathname.startsWith('/thoughts/')) return;
+  event.preventDefault();
+  if (link.pathname !== cleanPath()) history.pushState({}, '', link.pathname);
+  else return;
+  render(link.pathname, true);
+});
+window.addEventListener('popstate', () => render(cleanPath(), true));
+document.querySelector('#year').textContent = new Date().getFullYear();
+render();
