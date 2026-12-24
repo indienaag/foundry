@@ -3,32 +3,78 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f4f1eb" />
-    <meta name="description" content="Notes, projects, and a little about Nagaraju Kshathriya." />
-    <title>Nagaraju Kshathriya — About</title>
+    <meta name="theme-color" content="#d9d2c3" />
+    <meta name="description" content="Nagaraju — Enterprise Integration Architect and Product Builder based in Bangalore." />
+    <title>Nagaraju — Enterprise Integration Architect and Product Builder</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#content">Skip to content</a>
-    <div class="site-shell">
-      <aside class="site-sidebar">
-        <a class="wordmark" href="/" aria-label="Nagaraju Kshathriya home">Nagaraju Kshathriya<span>.</span></a>
-        <p class="sidebar-note">Integration architect<br />and builder.</p>
-        <nav class="primary-nav" aria-label="Main navigation">
-          <a href="/" data-route="about"><span class="nav-mark"></span>About</a>
-          <a href="/projects" data-route="projects"><span class="nav-mark"></span>Projects</a>
-          <a href="/skills" data-route="skills"><span class="nav-mark"></span>Skills</a>
-          <a href="/thoughts" data-route="thoughts"><span class="nav-mark"></span>Thoughts</a>
-        </nav>
-        <div class="sidebar-bottom">
-          <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true"><span class="sound-icon" aria-hidden="true">♫</span><span class="sound-state">Sound on</span></button>
-          <a class="contact-link" href="mailto:hello@nagaraju.co">Say hello</a>
-          <p class="copyright">© <span id="year"></span> Nagaraju Kshathriya</p>
-        </div>
-      </aside>
-      <main id="content" class="content-stage" tabindex="-1" aria-live="polite"></main>
-    </div>
+    <a class="skip-link" href="#note">Skip to content</a>
+    <main class="desk">
+      <nav class="tabs" aria-label="Sections">
+        <a href="#note" class="tab">Note</a>
+        <a href="#projects" class="tab">Projects</a>
+        <a href="#contact" class="tab">Contact</a>
+      </nav>
+
+      <div class="stack">
+        <section class="sheet sheet-note" id="note" aria-labelledby="note-title" tabindex="-1">
+          <span class="clip" aria-hidden="true"></span>
+          <p class="label">File 01 · Note</p>
+          <h1 id="note-title">Nagaraju</h1>
+          <p class="lede">I’m an Enterprise Integration Architect and Product Builder based in Bangalore. By day, I untangle complex enterprise systems and make them talk to each other cleanly. On weekends, I build small, focused products of my own, currently Papertunnel and Arrowpost, with the same preference for simple, honest tools.</p>
+          <span class="stamp" aria-hidden="true">Bangalore</span>
+        </section>
+
+        <section class="sheet sheet-projects" id="projects" aria-labelledby="projects-title" tabindex="-1">
+          <p class="label">File 02 · Current projects</p>
+          <h2 id="projects-title">Current projects</h2>
+          <ul class="entries">
+            <li>
+              <a class="entry" href="https://papertunnel.com" target="_blank" rel="noreferrer">
+                <svg class="mark mark-fax" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+                  <rect class="m-tunnel" x="30" y="6" width="30" height="36" rx="15" />
+                  <path class="m-page" d="M6 8h22l6 6v22H6z" />
+                  <path class="m-fold" d="M28 8v6h6" />
+                  <path class="m-line" d="M11 20h16M11 26h16M11 32h10" />
+                  <path class="m-feed" d="M38 24h14m-5-5 5 5-5 5" />
+                </svg>
+                <span class="entry-text">
+                  <span class="entry-name">Papertunnel</span>
+                  <span class="entry-desc">online fax sending for a one-time $5-per-fax fee, no subscription</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <div class="entry" tabindex="0">
+                <svg class="mark mark-arrow" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+                  <rect class="m-term" x="4" y="6" width="56" height="36" rx="3" />
+                  <path class="m-bar" d="M4 14h56" />
+                  <path class="m-prompt" d="M12 22l6 5-6 5" />
+                  <path class="m-req" d="M24 27h28m-6-6 6 6-6 6" />
+                </svg>
+                <span class="entry-text">
+                  <span class="entry-name">Arrowpost</span>
+                  <span class="entry-desc">VS Code-based local-first REST client with no telemetry and no account setup</span>
+                </span>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="sheet sheet-contact" id="contact" aria-labelledby="contact-title" tabindex="-1">
+          <p class="label">File 03 · Contact</p>
+          <h2 id="contact-title">Contact</h2>
+          <dl class="ruled">
+            <div><dt>Email</dt><dd><a href="mailto:hello@nagaraju.co">hello@nagaraju.co</a></dd></div>
+            <div><dt>GitHub</dt><dd><a href="https://github.com/indienaag" target="_blank" rel="noreferrer">github.com/indienaag</a></dd></div>
+            <div><dt>Web</dt><dd><a href="https://nagaraju.co">https://nagaraju.co</a></dd></div>
+            <div><dt>Location</dt><dd>Bangalore</dd></div>
+          </dl>
+        </section>
+      </div>
+    </main>
     <script src="app.js" defer></script>
   </body>
 </html>
